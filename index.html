@@ -28,15 +28,15 @@
 	<body>
 		<div class="container">
 		<h1>CS184/284A Fall 2026 Homework 4 Write-Up</h1>
-		<div style="text-align: center;">Names: </div>
+		<div style="text-align: center;">Names: Loren Hung, Jim Fang</div>
 
 		<br>
 
-		Link to webpage: (TODO) <a href="https://cs184.eecs.berkeley.edu/fa26">cs184.eecs.berkeley.edu/fa26</a>
+		Link to webpage: <a href="https://cal-cs184-student.github.io/hw4-lettuce-better-writeup/">cal-cs184-student.github.io/hw4-lettuce-better-writeup</a>
 
 		<br>
 
-		Link to GitHub repository: (TODO) <a href="https://cs184.eecs.berkeley.edu/fa26">cs184.eecs.berkeley.edu/fa26</a>
+		Link to GitHub repository: <a href="https://github.com/cal-cs184-student/hw4-lettuce-better">github.com/cal-cs184-student/hw4-lettuce-better</a>
 
 		<figure>
 			<img src="assets/clothsim.png" alt="Cloth draped over sphere" style="width:70%"/>
@@ -48,7 +48,8 @@
 		-->
 
 		<h2>Overview</h2>
-		Give a high-level overview of what you implemented in this homework. Think about what you've built as a whole. Share your thoughts on what interesting things you've learned from completing the homework.
+		<p>In this homework, we built a real-time cloth simulator and wrote GLSL shaders to render it. We modeled the cloth as a grid of point masses connected by structural, shearing and bending springs. Each timestep, we compute the force on every point mass from gravity and the springs, then update its position with Verlet integration, which includes a small damping term. After each step, we apply Provot's constraint so that no spring stretches more than 10% beyond its rest length. Next, we added collisions with spheres and planes, which move any point mass that has crossed a surface back onto it, reduced by friction. We then handled self-collisions with a spatial hash, so each point mass is only checked against nearby point masses instead of the whole cloth. Finally, we wrote shaders for diffuse and Blinn-Phong shading, texture mapping, bump and displacement mapping, and environment-mapped mirror reflections.</p>
+		<p>The most interesting part was seeing how much a few parameters change the result. The same spring model looks like stiff paper or soft fabric depending only on the spring constant, density and damping. In the shaders, bump and displacement mapping read the same height map, but bump mapping only changes the normals used for lighting, while displacement mapping moves the vertices themselves and only looks right on a finely tessellated mesh.</p>
 
 		<h2>Part 1: Masses and springs</h2>
 		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
@@ -94,16 +95,6 @@
 		<h2>(Optional) Part 6: Extra Credit - Additional cloth simulation features!</h2>
 		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
 		
-		<h2>Additional Notes (please remove)</h2>
-		<ul>
-			<li>You can also add code if you'd like as so: <code>code code code</code></li>
-			<li>If you'd like to add math equations, 
-				<ul>
-					<li>You can write inline equations like so: \( a^2 + b^2 = c^2 \)</li>
-					<li>You can write display equations like so: \[ a^2 + b^2 = c^2 \]</li>
-				</ul>
-			</li>
-		</ul>
 		</div>
 	</body>
 </html>
