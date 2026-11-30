@@ -47,7 +47,7 @@
 		<p>The most interesting part was seeing how much a few parameters change the result. The same spring model looks like stiff paper or soft fabric depending only on the spring constant, density and damping. In the shaders, bump and displacement mapping read the same height map, but bump mapping only changes the normals used for lighting, while displacement mapping moves the vertices themselves and only looks right on a finely tessellated mesh.</p>
 
 		<h2>Part 1: Masses and springs</h2>
-		<p>We first create an evenly spaced grid of point masses, placing it in the xz plane for a horizontal cloth or the xy plane with a small random depth offset for a vertical one, and pin the point masses listed in the cloth parameters. We then connect each point mass to its neighbors with structural, shearing and bending springs as described in the spec, skipping any spring that would fall off the edge of the grid. The images below show the wireframe with different spring types enabled.</p>
+		<p>We first create an evenly spaced grid of point masses, placing it in the xz plane for a horizontal cloth or the xy plane with a small random depth offset for a vertical one, and pin the point masses listed in the cloth parameters. We then connect each point mass to its neighbors with structural, shearing and bending springs as described in the spec, skipping any spring that would fall off the edge of the grid. The images below show the wireframe of <code>scene/pinned2.json</code> with different spring types enabled.</p>
 
 		<div style="display: flex; flex-direction: column; align-items: center;">
 			<table style="width: 100%; text-align: center; border-collapse: collapse;">
@@ -84,7 +84,7 @@
 			</table>
 		</div>
 
-		<p>A low ks of 500 N/m lets the cloth stretch more. It sags deeper and forms a sharper fold at the top. A high ks of 50000 N/m makes the cloth stiffer, so it barely sags.</p>
+		<p>A low ks of 500 N/m lets the cloth stretch more. It falls further and bounces a few times before coming to rest, where it sags deeper and forms a sharper fold at the top. A high ks of 50000 N/m makes the cloth stiffer, so it swings down smoothly without bouncing and sags less.</p>
 		<div style="display: flex; flex-direction: column; align-items: center;">
 			<table style="width: 100%; text-align: center; border-collapse: collapse;">
 			  <tr>
@@ -100,7 +100,7 @@
 			</table>
 		</div>
 
-		<p>Density has the opposite effect. A density of 150 g/cm<sup>2</sup> matched ks = 500 N/m, and 1.5 g/cm<sup>2</sup> matched ks = 50000 N/m. Heavier point masses pull harder on the same springs, so ten times the density acts like one tenth the ks.</p>
+		<p>Density has the opposite effect. A density of 150 g/cm<sup>2</sup> matched ks = 500 N/m, and 1.5 g/cm<sup>2</sup> matched ks = 50000 N/m, in both motion and final shape. Heavier point masses pull harder on the same springs, so ten times the density acts like one tenth the ks.</p>
 		<div style="display: flex; flex-direction: column; align-items: center;">
 			<table style="width: 100%; text-align: center; border-collapse: collapse;">
 			  <tr>
@@ -246,7 +246,7 @@
 		<p>A shader program is a pair of small programs that run in parallel on the GPU. The vertex shader runs once per vertex. It transforms each vertex to screen space and passes values such as its world-space position, normal and texture coordinates to the next stage. The GPU then breaks each triangle into fragments, interpolating these values across its surface. The fragment shader runs once per fragment and uses the interpolated values, along with the light, textures and camera position, to compute the final color.</p>
 		<p>The Blinn-Phong model adds three terms. The ambient term is a small constant that stands in for indirect light, so surfaces facing away from the light are not completely black. The diffuse term scales the cloth color by how directly the surface faces the light. The specular term adds a highlight based on the half vector, which points halfway between the light and the camera. The highlight is brightest where the normal lines up with the half vector, and raising this alignment to a power p controls how tight it is. Both the diffuse and specular terms fall off with the square of the distance to the light. We use an ambient coefficient of 0.1, a specular coefficient of 0.5 and p = 64.</p>
 
-		<p>The images below show each term on its own and then the full model. The ambient term is a flat gray, the diffuse term shades the folds by how directly they face the light, and the specular term is black except for small highlights along the folds.</p>
+		<p>The images below show each term on its own and then the full model. The ambient term is a flat dark gray, the diffuse term shades the folds by how directly they face the light, and the specular term is black except for small highlights along the folds.</p>
 		<div style="display: flex; flex-direction: column; align-items: center;">
 			<table style="width: 100%; text-align: center; border-collapse: collapse;">
 			  <tr>
@@ -374,7 +374,7 @@
 
 		<h2>(Optional) Part 6: Extra Credit - Additional cloth simulation features!</h2>
 		<h3>Wind</h3>
-		<p>We added wind as a force that varies across the cloth and over time. Each point mass feels a drag force along its normal, proportional to the wind velocity relative to the point mass and to the area of cloth it represents. The cloth only catches wind where it faces into it, and lighter cloth is pushed harder. To make the wind gusty, we scale it by a factor between 0.5 and 1.5 that changes with position and time. The wind velocity is set with new x, y and z fields under Gravity in the Simulation panel.</p>
+		<p>We added wind as a force that varies across the cloth and over time. Each point mass feels a drag force along its normal, proportional to the wind velocity relative to the point mass and to the area of cloth it represents. The cloth only catches wind where it faces into it, and lighter cloth is pushed harder. To make the wind gusty, we scale it by a factor between 0.5 and 1.5 that changes with position and time. The wind velocity is set with x, y and z fields in a new Wind section below Gravity in the Simulation panel.</p>
 
 		<p>The images below show <code>scene/pinned2.json</code> with wind along +z. At 5 m/s, the hanging cloth billows out in the direction of the wind. At 10 m/s, it is pushed further and its bottom edge ripples. With the same 5 m/s wind and a tenth of the default density, the cloth is blown almost horizontal and flaps like a flag.</p>
 		<div style="display: flex; flex-direction: column; align-items: center;">
